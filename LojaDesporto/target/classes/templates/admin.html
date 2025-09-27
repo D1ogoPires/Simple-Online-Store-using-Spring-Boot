@@ -1,0 +1,93 @@
+<!-- src/main/resources/templates/admin.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Painel de Administração</title>
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            display: flex;
+            min-height: 100vh;
+        }
+        nav {
+            width: 250px;
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        nav h1 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 700;
+        }
+        nav a {
+            text-decoration: none;
+            color: #ecf0f1;
+            font-size: 1.1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        nav a:hover {
+            background-color: #34495e;
+        }
+        main {
+            flex-grow: 1;
+            padding: 2rem 3rem;
+        }
+        main h2 {
+            margin-bottom: 1.5rem;
+            color: #34495e;
+        }
+        footer {
+            margin-top: auto;
+            padding-top: 2rem;
+            border-top: 1px solid #bdc3c7;
+            text-align: center;
+        }
+        footer a {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        footer a:hover {
+            color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>Admin</h1>
+        <a th:href="@{/admin/produtos}">📦 Gestão de Produtos</a>
+        <a th:href="@{/admin/vendas}">🧾 Gestão de Vendas</a>
+        <a th:href="@{/admin/estatisticas">📊 Estatísticas</a>
+
+        <footer>
+            <a th:href="@{/}">🔒 Sair</a>
+        </footer>
+    </nav>
+
+    <main>
+        <h2>Bem-vindo, Administrador</h2>
+        <p>Use o menu lateral para navegar entre as secções da gestão da loja.</p>
+    </main>
+</body>
+</html>

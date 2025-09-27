@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Estatísticas de Vendas</title>
+    <style>
+    * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+			display: flex;
+			min-height: 100vh;
+        }
+main h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #555;
+            margin-top: 30px;
+        }
+        .tabela{
+        margin:2.5%;
+        	padding: 2.5%;
+        	border-radius: 15px;
+			box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #eaeaea;
+        }
+        .stats-box {
+            display: inline-block;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 10px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+        }
+        .stats-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .back-btn {
+            margin-top: 30px;
+            display: inline-block;
+            background-color: #538de6;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+        }
+        .back-btn:hover {
+            background-color: #4677c2;
+        }
+        nav {
+            width: 250px;
+            background-color: #2c3e50;
+            color: #ecf0f1;;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        nav h1 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 700;
+        }
+        nav a {
+            text-decoration: none;
+            color: #ecf0f1;
+            font-size: 1.1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        nav a:hover {
+            background-color: #34495e;
+        }
+        footer {
+            margin-top: auto;
+            padding-top: 2rem;
+            border-top: 1px solid #bdc3c7;
+            text-align: center;
+        }
+        footer a {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        footer a:hover {
+            color: #c0392b;
+        }
+        main {
+            flex-grow: 1;
+            padding: 2rem 3rem;
+        }
+    </style>
+</head>
+<body>
+<nav>
+        <h1>Admin</h1>
+        <a th:href="@{/admin/produtos}">📦 Gestão de Produtos</a>
+        <a th:href="@{/admin/vendas}">🧾 Gestão de Vendas</a>
+        <a th:href="@{/admin/estatisticas}">📊 Estatísticas</a>
+
+        <footer>
+            <a th:href="@{/}">🔒 Sair</a>
+        </footer>
+    </nav>
+    
+    <main>
+
+    <h1>Estatísticas de Vendas</h1>
+
+    <div class="stats-box">
+        <div>Faturado Hoje:</div>
+        <div class="stats-value" th:text="${totalDia} + ' €'">0 €</div>
+    </div>
+    <div class="stats-box">
+        <div>Faturado Esta Semana:</div>
+        <div class="stats-value" th:text="${totalSemana} + ' €'">0 €</div>
+    </div>
+    <div class="stats-box">
+        <div>Faturado Este Mês:</div>
+        <div class="stats-value" th:text="${totalMes} + ' €'">0 €</div>
+    </div>
+
+    <h2>Produtos Mais Vendidos</h2>
+    <div class="tabela">
+    <table>
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Quantidade Vendida</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="entry : ${maisVendidos}">
+                <td th:text="${entry.key.nome}">Produto A</td>
+                <td th:text="${entry.value}">10</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h2>Produtos Menos Vendidos</h2>
+    <div class="tabela">
+    <table>
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Quantidade Vendida</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="entry : ${menosVendidos}">
+                <td th:text="${entry.key.nome}">Produto B</td>
+                <td th:text="${entry.value}">2</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h2>Melhores Clientes</h2>
+    <div class="tabela">
+    <table>
+        <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>Total Comprado (€)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="c : ${melhoresClientes}">
+                <td th:text="${c.key.nome}">João Silva</td>
+                <td th:text="${#numbers.formatDecimal(c.value, 2, 2)}">150.00</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+    
+    <h2>Produtos com menos de 50 unidades em stock</h2>
+    <table>
+    	<thead>
+            <tr>
+            	<th>ID</th>
+                <th>Produto</th>
+                <th>Quantidade em Stock</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${produtosUnder}">
+            	<td th:text="${p.produtoId}">1</td>
+                <td th:text="${p.nome}">Produto C</td>
+                <td th:text="${p.stock}">30</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/admin}" class="back-btn">Voltar ao Painel de Administração</a>
+</main>
+</body>
+</html>

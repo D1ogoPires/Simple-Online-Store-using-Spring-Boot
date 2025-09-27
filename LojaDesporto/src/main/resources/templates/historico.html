@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Histórico de Compras</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 1rem 2rem;
+            background-color: #fafafa;
+            color: #2c3e50;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            color: #34495e;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+        thead {
+            background-color: #2980b9;
+            color: white;
+            font-weight: 600;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f4f6f8;
+        }
+        tbody tr:hover {
+            background-color: #d6eaf8;
+        }
+        ul {
+            margin: 0;
+            padding-left: 18px;
+            list-style-type: disc;
+            color: #34495e;
+        }
+        .direita {
+            text-align: right;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            color: #2980b9;
+        }
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #538de6; /* azul */
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        .btn:hover {
+            background: #4677c2; /* azul escuro ao passar o mouse */
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 1rem;
+            }
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+            thead tr {
+                display: none;
+            }
+            tbody tr {
+                margin-bottom: 1rem;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 12px;
+                background: white;
+            }
+            tbody td {
+                padding-left: 50%;
+                position: relative;
+                text-align: right;
+            }
+            tbody td::before {
+                position: absolute;
+                left: 15px;
+                width: 45%;
+                padding-left: 10px;
+                font-weight: 600;
+                white-space: nowrap;
+                content: attr(data-label);
+                text-align: left;
+                color: #2980b9;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Histórico de Compras</h1>
+
+    <div th:if="${#lists.isEmpty(vendas)}">
+        <p>Não há compras registadas.</p>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(vendas)}">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID da Venda</th>
+                    <th>Data</th>
+                    <th>Itens Comprados</th>
+                    <th>Total (€)</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="venda : ${vendas}">
+                    <td data-label="ID da Venda" th:text="${venda.id}">1</td>
+                    <td data-label="Data" th:text="${#temporals.format(venda.data, 'dd/MM/yyyy HH:mm')}">01/01/2025 14:30</td>
+                    <td data-label="Itens Comprados">
+                        <ul>
+                            <li th:each="item : ${venda.itens}" th:text="|${item.quantidade} x ${item.produto.nome}|">Produto X (Qtd: 2)</li>
+                        </ul>
+                    </td>
+                    <td data-label="Total (€)" th:text="${venda.total} + ' €'">0.00 €</td>
+                    <td data-label="Ação">
+                        <a th:href="@{'/loja/fatura/' + ${venda.id} + '/pdf'}" class="btn">Baixar Fatura</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 class="direita">
+            Gastou um total de <span th:text="${totalGasto} + ' €'">0.00 €</span>
+        </h3>
+    </div>
+</body>
+</html>

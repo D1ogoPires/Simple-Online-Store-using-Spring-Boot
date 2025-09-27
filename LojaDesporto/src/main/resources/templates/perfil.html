@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Meu Perfil</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        h1 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        form {
+            max-width: 400px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 8px 10px;
+            margin-top: 6px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 18px;
+            background: #538de6; 
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background: #4677c2;
+        }
+        .msg-sucesso {
+            color: green;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .msg-erro {
+            color: red;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .voltar {
+            margin-top: 30px;
+            display: inline-block;
+            text-decoration: none;
+            color: #007bff;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .voltar:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Meu Perfil</h1>
+
+    <div th:if="${successMsg}" class="msg-sucesso" th:text="${successMsg}">Perfil atualizado!</div>
+
+    <div th:if="${errorMsg}" class="msg-erro" th:text="${errorMsg}"></div>
+
+    <form th:action="@{/loja/perfil}" th:object="${cliente}" method="post">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" th:field="*{nome}" required />
+
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" th:field="*{email}" required />
+
+        <button type="submit">Guardar Alterações</button>
+    </form>
+
+    <a th:href="@{/loja}" class="voltar">← Voltar à Loja</a>
+
+</body>
+</html>
+

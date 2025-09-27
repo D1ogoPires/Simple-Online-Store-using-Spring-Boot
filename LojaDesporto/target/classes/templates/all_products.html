@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Produtos Disponíveis</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fafafa;
+            color: #333;
+            padding: 2rem;
+            max-width: 900px;
+            margin: auto;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        /* Navegação no topo */
+        .top-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .top-buttons a button {
+            background-color: #538de6;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            color: white;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .top-buttons a button:hover {
+            background-color: #4677c2;
+        }
+        /* Filtro */
+        form.filtro {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        form.filtro label {
+            font-weight: 600;
+            color: #34495e;
+        }
+        form.filtro select {
+            padding: 0.4rem 0.6rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            min-width: 200px;
+            cursor: pointer;
+        }
+        form.filtro button {
+            padding: 0.45rem 1rem;
+            background-color: #538de6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        form.filtro button:hover {
+            background-color: #4677c2;
+        }
+        /* Mensagem de vazio */
+        .empty-message {
+            text-align: center;
+            font-style: italic;
+            color: #7f8c8d;
+            margin-top: 2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 8px rgb(0 0 0 / 0.1);
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        th {
+            background-color: #2980b9;
+            color: white;
+            font-weight: 700;
+        }
+        tr:hover {
+            background-color: #f0f8ff;
+        }
+        /* Inputs da tabela */
+        input[type="number"] {
+            width: 60px;
+            padding: 0.3rem;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        button[type="submit"] {
+            background-color: #538de6;
+            border: none;
+            padding: 0.4rem 1rem;
+            color: white;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button[type="submit"]:hover {
+            background-color: #4677c2;
+        }
+        .btn-wish {
+            background-color: #e74c3c;
+            margin-left: 0.5rem;
+            padding: 0.4rem 0.8rem;
+        }
+        .btn-wish:hover {
+            background-color: #c0392b;
+        }
+        form {
+            margin: 0;
+        }
+        .alert {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 0.75rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h2>Consultar Produtos</h2>
+
+    <div class="top-buttons">
+        <a th:href="@{/loja/carrinho}">
+            <button type="button">🛒 Ver Carrinho</button>
+        </a>
+        <a th:href="@{/loja}">
+            <button type="button">⬅️ Voltar ao Menu</button>
+        </a>
+    </div>
+
+    <hr />
+
+    <form class="filtro" method="get" th:action="@{/loja/all_products}">
+        <label for="categoriaId">Selecionar Categoria:</label>
+        <select name="categoriaId" id="categoriaId">
+            <option value="">-- Todas as Categorias --</option>
+            <option th:each="cat : ${categorias}"
+                    th:value="${cat.id}"
+                    th:text="${cat.nome}"
+                    th:selected="${categoriaSelecionada != null and cat.id == categoriaSelecionada.id}">
+            </option>
+        </select>
+        <button type="submit">Filtrar</button>
+    </form>
+
+    <hr />
+
+    <div th:if="${#lists.isEmpty(produtos)}" class="empty-message">
+        <p>Nenhum produto encontrado.</p>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(produtos)}">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Preço</th>
+                    <th>Disponível</th>
+                    <th>Quantidade</th>
+                    <th colspan="2">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${produtos}">
+                    <td th:text="${p.nome}">Nome</td>
+                    <td th:text="${p.preco} + ' €'">Preço</td>
+                    <td th:text="${p.stockDisponivel}">0</td>
+                    <td>
+                        <form th:action="@{/loja/add_carrinho}" method="post">
+                            <input type="hidden" name="produtoId" th:value="${p.produtoId}" />
+                            <input type="number" name="quantidade" value="1" min="1" required />
+                    </td>
+                    <td>
+                            <button type="submit" title="Adicionar ao Carrinho">➕ Adicionar</button>
+                        </form>
+                    </td>
+                                  </tr>
+            </tbody>
+        </table>
+        <div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Gestão de Vendas - Administração</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+			display: flex;
+			min-height: 100vh;
+        }
+        main h1 {
+            color: #333;
+        }
+        .tabela{
+        margin:2.5%;
+        	padding: 2.5%;
+        	border-radius: 15px;
+			box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+        a.btn {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 0 4px;
+            background-color: #538de6;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        a.btn:hover {
+            background-color: #4677c2;
+        }
+        .btn-secondary {
+            background-color: #95a5a6;
+        }
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+        nav {
+            width: 250px;
+            background-color: #2c3e50;
+            color: #ecf0f1;;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        nav h1 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 700;
+        }
+        nav a {
+            text-decoration: none;
+            color: #ecf0f1;
+            font-size: 1.1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        nav a:hover {
+            background-color: #34495e;
+        }
+        footer {
+            margin-top: auto;
+            padding-top: 2rem;
+            border-top: 1px solid #bdc3c7;
+            text-align: center;
+        }
+        footer a {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        footer a:hover {
+            color: #c0392b;
+        }
+        main {
+            flex-grow: 1;
+            padding: 2rem 3rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+        <h1>Admin</h1>
+        <a th:href="@{/admin/produtos}">📦 Gestão de Produtos</a>
+        <a th:href="@{/admin/vendas}">🧾 Gestão de Vendas</a>
+        <a th:href="@{/admin/estatisticas}">📊 Estatísticas</a>
+
+        <footer>
+            <a th:href="@{/}">🔒 Sair</a>
+        </footer>
+    </nav>
+    <main>
+    <h1>Gestão de Vendas</h1>
+
+<div class="tabela">
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">ID Venda</th>
+                <th scope="col">Data / Hora</th>
+                <th scope="col">Cliente</th>
+                <th scope="col">Total (€)</th>
+                <th scope="col">Fatura (PDF)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="v : ${vendas}">
+                <td th:text="${v.id}">1</td>
+                <td th:text="${#temporals.format(v.data, 'dd/MM/yyyy HH:mm')}">01/06/2025 21:00</td>
+                <td th:text="${v.cliente.nome}">Nome do Cliente</td>
+                <td th:text="${#numbers.formatDecimal(v.total, 2, 2)}">100.00</td>
+                <td>
+                    <a th:href="@{/venda/{id}/pdf(id=${v.id})}" target="_blank" class="btn" aria-label="Ver ou baixar fatura em PDF">
+                        Ver/Download
+                    </a>
+                </td>
+            </tr>
+            <tr th:if="${vendas.empty}">
+                <td colspan="5" style="text-align:center; padding: 16px;">
+                    Não há vendas registadas.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+    <br/>
+    <a th:href="@{/admin}" class="btn btn-secondary">
+        Voltar ao Painel de Administração
+    </a>
+    </main>
+</body>
+</html>
+

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestão de Produtos</title>
+    <style>
+    * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+			display: flex;
+			min-height: 100vh;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f5f5f5;
+        }
+        td a {
+            margin-right: 10px;
+            text-decoration: none;
+            color: #007bff;
+        }
+        td a:hover {
+            text-decoration: underline;
+        }
+        .actions {
+            white-space: nowrap;
+        }
+        .button-container {
+            margin-top: 20px;
+        }
+        button {
+            padding: 8px 14px;
+            margin-right: 10px;
+            background-color: #538de6; 
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #4677c2;
+        }
+        .tabela{
+        	margin: 5%;
+        	padding: 2.5%;
+        	border-radius: 15px;
+			box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+        }
+        nav {
+            width: 250px;
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        nav h1 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 700;
+        }
+        nav a {
+            text-decoration: none;
+            color: #ecf0f1;
+            font-size: 1.1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        nav a:hover {
+            background-color: #34495e;
+        }
+        footer {
+            margin-top: auto;
+            padding-top: 2rem;
+            border-top: 1px solid #bdc3c7;
+            text-align: center;
+        }
+        footer a {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        footer a:hover {
+            color: #c0392b;
+        }
+        main {
+            flex-grow: 1;
+            padding: 2rem 3rem;
+        }
+        
+    </style>
+</head>
+<body>
+<nav>
+        <h1>Admin</h1>
+        <a th:href="@{/admin/produtos}">📦 Gestão de Produtos</a>
+        <a th:href="@{/admin/vendas}">🧾 Gestão de Vendas</a>
+        <a th:href="@{/admin/estatisticas}">📊 Estatísticas</a>
+
+        <footer>
+            <a th:href="@{/}">🔒 Sair</a>
+        </footer>
+    </nav>
+    <main>
+    <h1>Lista de Produtos</h1>
+
+<div class="tabela">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Preço (€)</th>
+                <th>Stock</th>
+                <th>Stock Reservado</th>
+                <th>Categoria</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+        
+            <tr th:each="p : ${produtos}">
+                <td th:text="${p.produtoId}">ID</td>
+                <td th:text="${p.nome}">Nome</td>
+                <td th:text="${p.preco} + ' €'">0.00 €</td>
+                <td th:text="${p.stock}">0</td>
+                <td th:text="${p.stockReservado}">0</td>
+                <td th:text="${p.categoria?.nome}">Categoria</td>
+                <td class="actions">
+                    <a th:href="@{/admin/produtos/editar/{id}(id=${p.produtoId})}">Editar</a>
+                    <a th:href="@{/admin/produtos/remover/{id}(id=${p.produtoId})}">Remover</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <div class="button-container">
+        <a th:href="@{/admin/produtos/novo_produto}">
+            <button>Adicionar Novo Produto</button>
+        </a>
+        <a th:href="@{/admin}">
+            <button>Voltar ao Painel de Administração</button>
+        </a>
+    </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Erro</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffe6e6;
+            color: #b00020;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            margin: 0;
+            padding: 1rem;
+            text-align: center;
+        }
+        .container {
+            background: #fff0f0;
+            padding: 2rem 3rem;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(176, 0, 32, 0.25);
+            max-width: 450px;
+            width: 100%;
+        }
+        h1 {
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        a {
+            color: #b00020;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1.2rem;
+            border: 2px solid #b00020;
+            border-radius: 6px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        a:hover {
+            background-color: #b00020;
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ocorreu um Erro</h1>
+        <p th:text="${erro}">Mensagem de erro</p>
+        <p><a th:href="@{/loja/all_products}">Voltar ao Catálogo</a></p>
+    </div>
+</body>
+</html>
